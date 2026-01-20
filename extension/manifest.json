@@ -1,11 +1,11 @@
 {
   "manifest_version": 2,
-  "name": "Open-or-Focus Controller",
+  "name": "Smart Tab Opener (CLI Bridge)",
   "version": "0.1.0",
-  "description": "Receives open-or-focus commands from a native host.",
+  "description": "Opens or focuses existing Firefox tabs via an external command-line tool.",
   "permissions": ["tabs", "nativeMessaging"],
   "background": { "scripts": ["background.js"] },
   "browser_specific_settings": {
-    "gecko": { "id": "open-or-focus@example.local" }
+    "gecko": { "id": "firefoxbridge@github.logonz" }
   }
 }

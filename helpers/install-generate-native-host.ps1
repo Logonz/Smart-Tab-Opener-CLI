@@ -3,7 +3,7 @@ $script_dir = Split-Path -Parent -Path $MyInvocation.MyCommand.Definition
 $repo_root = Split-Path -Parent -Path $script_dir
 $ffbridge_dir = Join-Path $repo_root "ffbridge-host"
 $executable_path = Join-Path $ffbridge_dir "ffbridge-host.exe"
-$json_path = Join-Path $ffbridge_dir "com.example.ffbridge.json"
+$json_path = Join-Path $ffbridge_dir "com.github.logonz.firefoxbridge.json"
 
 # Escape backslashes for JSON (double them for proper JSON escaping)
 $escaped_executable_path = $executable_path -replace '\\', '\\\\'
@@ -11,11 +11,11 @@ $escaped_executable_path = $executable_path -replace '\\', '\\\\'
 # Generate the manifest JSON file
 $json_content = @"
 {
-  "name": "com.example.ffbridge",
+  "name": "com.github.logonz.firefoxbridge",
   "description": "Firefox Open-or-Focus bridge",
   "path": "$escaped_executable_path",
   "type": "stdio",
-  "allowed_extensions": ["open-or-focus@example.local"]
+  "allowed_extensions": ["firefoxbridge@github.logonz"]
 }
 "@
 
@@ -29,7 +29,7 @@ $escaped_json_path = $json_path -replace '\\', '\\\\'
 $install_reg_content = @"
 Windows Registry Editor Version 5.00
 
-[HKEY_CURRENT_USER\Software\Mozilla\NativeMessagingHosts\com.example.ffbridge]
+[HKEY_CURRENT_USER\Software\Mozilla\NativeMessagingHosts\com.github.logonz.firefoxbridge]
 @="$escaped_json_path"
 "@
 
@@ -37,7 +37,7 @@ Windows Registry Editor Version 5.00
 $uninstall_reg_content = @"
 Windows Registry Editor Version 5.00
 
-[-HKEY_CURRENT_USER\Software\Mozilla\NativeMessagingHosts\com.example.ffbridge]
+[-HKEY_CURRENT_USER\Software\Mozilla\NativeMessagingHosts\com.github.logonz.firefoxbridge]
 "@
 
 # Write to the .reg files to the repo root for easy access
@@ -53,7 +53,7 @@ Write-Host "  Uninstall: $uninstall_file"
 Write-Host ""
 
 # Try to install registry entry directly to HKCU
-$hostKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.example.ffbridge"
+$hostKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.github.logonz.firefoxbridge"
 
 try {
   # Ensure the key exists

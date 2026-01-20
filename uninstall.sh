@@ -10,7 +10,7 @@ if [[ "$(uname -s)" =~ ^(CYGWIN|MINGW|MSYS) ]]; then
   powershell.exe -ExecutionPolicy Bypass -File "$SCRIPT_DIR/helpers/uninstall-native-host.ps1"
 elif [[ "$(uname -s)" == "Darwin" ]] || [[ "$(uname -s)" == "Linux" ]]; then
   # macOS and Linux: Remove manifest from ~/.mozilla/native-messaging-hosts/
-  MANIFEST_NAME="com.example.ffbridge.json"
+  MANIFEST_NAME="com.github.logonz.firefoxbridge.json"
   NATIVE_HOSTS_DIR="$HOME/.mozilla/native-messaging-hosts"
   MANIFEST_PATH="$NATIVE_HOSTS_DIR/$MANIFEST_NAME"
 

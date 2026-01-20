@@ -37,7 +37,7 @@ async function openOrFocus(targetUrl) {
 }
 
 // Connect to native host and keep it open
-const port = browser.runtime.connectNative("com.example.ffbridge");
+const port = browser.runtime.connectNative("com.github.logonz.firefoxbridge");
 
 port.onMessage.addListener(async (msg) => {
   try {

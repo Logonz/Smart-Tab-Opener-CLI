@@ -1,6 +1,6 @@
 # Uninstall native messaging host registry entry
 
-$hostKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.example.ffbridge"
+$hostKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.github.logonz.firefoxbridge"
 
 try {
   Remove-Item -Path $hostKey -Recurse -Force -ErrorAction Stop

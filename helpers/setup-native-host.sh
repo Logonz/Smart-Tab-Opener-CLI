@@ -3,7 +3,7 @@
 # Setup native messaging host for Firefox on Linux/macOS
 
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
-MANIFEST_NAME="com.example.ffbridge.json"
+MANIFEST_NAME="com.github.logonz.firefoxbridge.json"
 HOST_EXECUTABLE="ffbridge-host"
 
 # Determine the native messaging hosts directory based on OS
@@ -25,11 +25,11 @@ fi
 TEMP_MANIFEST=$(mktemp)
 cat > "$TEMP_MANIFEST" <<EOF
 {
-  "name": "com.example.ffbridge",
+  "name": "com.github.logonz.firefoxbridge",
   "description": "Firefox Open-or-Focus bridge",
   "path": "$HOST_PATH",
   "type": "stdio",
-  "allowed_extensions": ["open-or-focus@example.local"]
+  "allowed_extensions": ["firefoxbridge@github.logonz"]
 }
 EOF
 
