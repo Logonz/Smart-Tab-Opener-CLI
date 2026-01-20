@@ -1,0 +1,11 @@
+{
+  "manifest_version": 2,
+  "name": "Open-or-Focus Controller",
+  "version": "0.1.0",
+  "description": "Receives open-or-focus commands from a native host.",
+  "permissions": ["tabs", "nativeMessaging"],
+  "background": { "scripts": ["background.js"] },
+  "browser_specific_settings": {
+    "gecko": { "id": "open-or-focus@example.local" }
+  }
+}
