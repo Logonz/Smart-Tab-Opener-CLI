@@ -7,7 +7,7 @@
         fill="#3A3F4B"/>
 
   <!-- CLI >_ http:// -->
-  <g font-family="monospace" fill="#A8B0C2" text-anchor="middle" font-weight="bold">
+  <g font-family="Ubuntu Mono, monospace" fill="#A8B0C2" text-anchor="middle" font-weight="bold">
     <text x="40" y="62" font-size="48">&gt;_</text>
     <text x="64" y="100" font-size="24">http://</text>
   </g>
