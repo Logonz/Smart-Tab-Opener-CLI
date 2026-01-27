@@ -15,32 +15,32 @@ This extension is designed as an **open platform**. Developers can build their o
 ## Architecture
 
 ```
-┌──────────────────────────────────────────────────────────────────┐
-│                     User's Local Machine                         │
-│                                                                  │
+┌─────────────────────────────────────────────────────────────────┐
+│                     User's Local Machine                        │
+│                                                                 │
 │  ┌─────────────────┐         ┌─────────────────┐                │
 │  │  Your Tool      │         │  IDE Plugin     │                │
 │  │  (build your    │         │  (build your    │    ... etc     │
 │  │   own!)         │         │   own!)         │                │
 │  └────────┬────────┘         └────────┬────────┘                │
-│           │                           │                          │
-│           ▼                           ▼                          │
+│           │                           │                         │
+│           ▼                           ▼                         │
 │  ┌────────────────────────────────────────────────┐             │
-│  │           Native Messaging Host                 │             │
+│  │           Native Messaging Host                │             │
 │  │  (reference implementation on GitHub, or       │             │
 │  │   build your own following the protocol)       │             │
 │  └────────────────────┬───────────────────────────┘             │
-│                       │                                          │
-│               Native Messaging Protocol                          │
-│                       │                                          │
+│                       │                                         │
+│               Native Messaging Protocol                         │
+│                       │                                         │
 │  ┌────────────────────▼───────────────────────────┐             │
-│  │              Firefox Browser                    │             │
+│  │              Firefox Browser                   │             │
 │  │  ┌──────────────────────────────────────────┐  │             │
 │  │  │    Smart Tab Opener Extension            │  │             │
 │  │  │    (this code - installed from AMO)      │  │             │
 │  │  └──────────────────────────────────────────┘  │             │
-│  └─────────────────────────────────────────────────┘             │
-└──────────────────────────────────────────────────────────────────┘
+│  └────────────────────────────────────────────────┘             │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
 ## Open Platform Philosophy
