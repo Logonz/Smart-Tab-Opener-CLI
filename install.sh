@@ -3,11 +3,7 @@
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 cd "$SCRIPT_DIR"
 
-echo "Building ffbridge-host into $SCRIPT_DIR/ffbridge-host/ffbridge-host.exe"
-go build -o ./ffbridge-host/ffbridge-host.exe ./ffbridge-host/main.go
-
-echo "Building open-or-focus into $SCRIPT_DIR/open-or-focus/open-or-focus.exe"
-go build -o ./open-or-focus/open-or-focus.exe ./open-or-focus/main.go
+bash "$SCRIPT_DIR/build.sh"
 
 
 # Setup native messaging host based on OS

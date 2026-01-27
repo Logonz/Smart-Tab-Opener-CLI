@@ -1,3 +1,5 @@
 com.github.logonz.firefoxbridge.json
 *.exe
 *.reg
+
+IMPLEMENTATION_PLAN.md
