@@ -1,0 +1,69 @@
+{
+  "$schema": "../config/rules.schema.json",
+  "version": 1,
+  "rules": [
+    {
+      "name": "jira-board",
+      "description": "Jira Scrum/Kanban boards - matches by board ID, ignores view state",
+      "urlPattern": "https://jira.example.com/secure/RapidBoard.jspa",
+      "params": {
+        "rapidView": { "const": "324", "required": true },
+        "projectKey": { "const": "ABC", "required": true },
+        "view": { "pattern": "^(detail|planning)$", "required": false },
+        "selectedIssue": { "pattern": "^[A-Z]+-\\d+$", "required": false }
+      },
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    },
+    {
+      "name": "jira-issue",
+      "description": "Jira issue pages - matches any issue by key pattern",
+      "urlPattern": "https://jira.example.com/browse/:issueKey",
+      "params": {},
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    },
+    {
+      "name": "github-pr",
+      "description": "GitHub pull requests - matches by PR number",
+      "urlPattern": "https://github.com/:owner/:repo/pull/:prNumber/*",
+      "params": {},
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    },
+    {
+      "name": "github-issue",
+      "description": "GitHub issues - matches by issue number",
+      "urlPattern": "https://github.com/:owner/:repo/issues/:issueNumber",
+      "params": {},
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    },
+    {
+      "name": "confluence-page",
+      "description": "Confluence pages - matches by page ID",
+      "urlPattern": "https://confluence.example.com/pages/viewpage.action",
+      "params": {
+        "pageId": { "pattern": "^\\d+$", "required": true }
+      },
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    },
+    {
+      "name": "grafana-dashboard",
+      "description": "Grafana dashboards - matches by dashboard UID, ignores time range",
+      "urlPattern": "https://grafana.example.com/d/:uid/*",
+      "params": {
+        "orgId": { "pattern": "^\\d+$", "required": false },
+        "from": { "pattern": ".*", "required": false },
+        "to": { "pattern": ".*", "required": false }
+      },
+      "unmatchedParams": "ignore",
+      "onMatch": "focus"
+    }
+  ],
+  "defaults": {
+    "unmatchedParams": "exact",
+    "onMatch": "focus"
+  }
+}

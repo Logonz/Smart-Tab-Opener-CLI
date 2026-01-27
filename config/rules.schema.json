@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/logonz/smart-tab-opener/rules.schema.json",
+  "title": "Smart Tab Opener Rules",
+  "description": "Configuration file for URL matching rules in Smart Tab Opener",
+  "type": "object",
+  "required": ["version", "rules"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version (currently 1)"
+    },
+    "rules": {
+      "type": "array",
+      "description": "List of URL matching rules",
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default values for rule properties",
+      "properties": {
+        "unmatchedParams": {
+          "$ref": "#/$defs/unmatchedParams"
+        },
+        "onMatch": {
+          "$ref": "#/$defs/onMatch"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["name", "urlPattern"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique identifier for this rule",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of what this rule matches"
+        },
+        "urlPattern": {
+          "type": "string",
+          "description": "URLPattern API pattern for matching the URL path. Examples: 'https://example.com/path', 'https://example.com/:param/*'"
+        },
+        "params": {
+          "type": "object",
+          "description": "Query parameter matching rules",
+          "additionalProperties": {
+            "$ref": "#/$defs/paramRule"
+          }
+        },
+        "unmatchedParams": {
+          "$ref": "#/$defs/unmatchedParams"
+        },
+        "onMatch": {
+          "$ref": "#/$defs/onMatch"
+        }
+      }
+    },
+    "paramRule": {
+      "type": "object",
+      "description": "Matching rule for a single query parameter",
+      "properties": {
+        "const": {
+          "type": "string",
+          "description": "Exact value the parameter must have"
+        },
+        "pattern": {
+          "type": "string",
+          "description": "JavaScript regex pattern (without delimiters) the parameter value must match"
+        },
+        "enum": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of allowed values for the parameter"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether this parameter must be present. Default: true"
+        }
+      }
+    },
+    "unmatchedParams": {
+      "type": "string",
+      "enum": ["ignore", "exact", "reject"],
+      "default": "exact",
+      "description": "How to handle query parameters not listed in 'params'. 'ignore': don't care, 'exact': must match request, 'reject': fail if present"
+    },
+    "onMatch": {
+      "type": "string",
+      "enum": ["focus", "focus-update", "open"],
+      "default": "focus",
+      "description": "Action to take when a matching tab is found. 'focus': focus existing tab, 'focus-update': focus and navigate to requested URL, 'open': always open new tab"
+    }
+  }
+}
