@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Opens or focuses existing Firefox tabs via an external command-line tool.",
   "permissions": ["tabs", "nativeMessaging"],
-  "background": { "scripts": ["background.js"] },
+  "background": { "scripts": ["lib/url-matcher.js", "background.js"] },
   "browser_specific_settings": {
     "gecko": { "id": "firefoxbridge@github.logonz" }
   },
