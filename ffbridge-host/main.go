@@ -78,6 +78,14 @@ func main() {
 
 	log.Printf("ffbridge-host starting, token file=%s", tokenFile)
 
+	// Load config file (optional - may not exist)
+	customConfigPath := os.Getenv("FFBRIDGE_CONFIG") // Allow override via env var
+	if _, err := globalConfigManager.LoadConfig(customConfigPath); err != nil {
+		log.Printf("Warning: failed to load config: %v", err)
+	} else {
+		log.Printf("Config loaded from: %s", GetDefaultConfigPath())
+	}
+
 	// Pipe to extension
 	in := os.Stdin
 	out := os.Stdout
@@ -151,6 +159,47 @@ func main() {
 
 		// Send to extension
 		cmd := Msg{"cmd": "openOrFocus", "url": url, "id": id}
+
+		var matchOptions map[string]any
+		ruleName := r.URL.Query().Get("rule")
+		autoDetect := r.URL.Query().Get("auto") == "true"
+
+		// First, check if explicit match options are provided
+		if matchOptionsJSON := r.URL.Query().Get("matchOptions"); matchOptionsJSON != "" {
+			if err := json.Unmarshal([]byte(matchOptionsJSON), &matchOptions); err != nil {
+				log.Printf("Invalid matchOptions JSON: %v", err)
+			}
+		}
+
+		// Look up rule by name if specified (and no explicit matchOptions)
+		if ruleName != "" && matchOptions == nil {
+			if rule := globalConfigManager.GetRule(ruleName); rule != nil {
+				matchOptions = RuleToMatchOptions(rule)
+				cmd["rule"] = ruleName
+				log.Printf("Using rule '%s' from config", ruleName)
+			} else {
+				log.Printf("Warning: rule '%s' not found in config", ruleName)
+			}
+		}
+
+		// Auto-detect rule if requested (and no explicit rule or matchOptions)
+		if autoDetect && ruleName == "" && matchOptions == nil {
+			if rule := globalConfigManager.FindMatchingRule(url); rule != nil {
+				matchOptions = RuleToMatchOptions(rule)
+				cmd["rule"] = rule.Name
+				log.Printf("Auto-detected rule '%s'", rule.Name)
+			}
+		}
+
+		// Pass through rule name if provided (for response)
+		if ruleName != "" && cmd["rule"] == nil {
+			cmd["rule"] = ruleName
+		}
+
+		// Set match options if we have any
+		if matchOptions != nil {
+			cmd["matchOptions"] = matchOptions
+		}
 
 		writeMu.Lock()
 		err := nmWrite(out, cmd)
