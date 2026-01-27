@@ -233,7 +233,3 @@ Without a native host, the extension is dormant. To test the full flow:
 4. Observe: Firefox opens or focuses the tab
 
 To test the extension code in isolation, you can use the Browser Console to simulate a native message (though this won't test the actual native messaging path).
-
-## Questions?
-
-If you have questions during review, please open an issue on GitHub or reach out directly. Happy to provide additional context or clarification.
